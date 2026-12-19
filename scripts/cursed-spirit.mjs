@@ -2,12 +2,14 @@
 // Runs in GitHub Actions (see .github/workflows/cursed-spirit.yml).
 // Data: GitHub GraphQL contribution calendar. Without a token it falls back to sample stats.
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LOGIN = process.env.GH_LOGIN || "notsomeonebutnoone";
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || "";
 const OUT = process.env.OUT || "assets/cursed-spirit.svg";
+// Optional: drop your own animated GIF at assets/pet.gif and it replaces the pixel spirit.
+const PET_GIF = process.env.PET_GIF || "assets/pet.gif";
 
 // ---------- data ----------
 async function fetchStats() {
@@ -243,14 +245,16 @@ function render(s, sample) {
   <rect x="${scene.x}" y="${scene.y + scene.h - 14}" width="${scene.w}" height="2" fill="#3b2577"/>
   ${s.sealed ? "" : [wisp(60, 230, 4.2, 0), wisp(210, 236, 5.1, 1.4, 0.8), wisp(150, 240, 3.8, 2.6, 1.2), wisp(36 + 190, 250, 4.6, 0.7), wisp(100, 250, 5.4, 3.1, 0.7)].join("")}
   <ellipse cx="${spX + spriteW / 2}" cy="${spY + spriteH * 0.62}" rx="${spriteW * 0.75}" ry="${spriteH * 0.62}" fill="url(#aura)" class="aura"${s.sealed ? ' opacity="0.25" style="animation:none"' : ""}/>
-  <g class="bob"${s.sealed ? ' style="animation-duration:5s"' : ""}>
+  ${existsSync(PET_GIF)
+    ? `<image x="${scene.x + 8}" y="${scene.y + 8}" width="200" height="${scene.h - 22}" preserveAspectRatio="xMidYMax meet" href="data:image/gif;base64,${readFileSync(PET_GIF).toString("base64")}"${s.sealed ? ' opacity="0.45"' : ""}/>`
+    : `<g class="bob"${s.sealed ? ' style="animation-duration:5s"' : ""}>
     <g transform="translate(${spX} ${spY})">
       ${spriteRects((c) => !"TRE P".includes(c))}
       ${eyes}
       <g class="sway">${spriteRects((c) => c === "T" || c === "R")}</g>
     </g>
   </g>
-  ${zzz}
+  ${zzz}`}
   ${bubble}
   ${sayBody}
   <rect x="${scene.x}" y="${scene.y}" width="${scene.w}" height="${scene.h}" fill="none" stroke="#3b2577" stroke-width="3"/>

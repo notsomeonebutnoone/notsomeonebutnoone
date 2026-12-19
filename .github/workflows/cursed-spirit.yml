@@ -8,6 +8,7 @@ on:
     branches: [main, jjk-cursed-spirit]
     paths:
       - scripts/cursed-spirit.mjs
+      - assets/pet.gif
       - .github/workflows/cursed-spirit.yml
 
 permissions:

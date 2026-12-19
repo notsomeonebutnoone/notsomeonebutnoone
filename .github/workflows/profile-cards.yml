@@ -1,0 +1,42 @@
+name: refresh profile cards
+
+on:
+  schedule:
+    - cron: "30 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: [main, jjk-cursed-spirit]
+    paths:
+      - scripts/profile.mjs
+      - assets/drifter.gif
+      - .github/workflows/profile-cards.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build hero and stats cards
+        env:
+          # Optional: add a classic PAT as the secret GH_STATS_TOKEN to count private contributions too.
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: node scripts/profile.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/hero.svg assets/stats.svg; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero.svg assets/stats.svg
+          git commit -m "refresh profile cards"
+          git push

@@ -1,0 +1,41 @@
+name: feed the cursed spirit
+
+on:
+  schedule:
+    - cron: "30 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: [main, jjk-cursed-spirit]
+    paths:
+      - scripts/cursed-spirit.mjs
+      - .github/workflows/cursed-spirit.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cursed-spirit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Draw the spirit
+        env:
+          # Optional: add a classic PAT as the secret GH_STATS_TOKEN to count private contributions too.
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: node scripts/cursed-spirit.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/cursed-spirit.svg; then echo "no change"; exit 0; fi
+          git config user.name "cursed-spirit[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cursed-spirit.svg
+          git commit -m "feed the cursed spirit"
+          git push

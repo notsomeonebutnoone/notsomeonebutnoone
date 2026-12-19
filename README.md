@@ -24,5 +24,5 @@
 **day job:** designing power and ev-charger test rigs at rector infrastructure, after an ece degree at pes university
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=notsomeonebutnoone&label=PROFILE%20VIEWS&color=a78bfa&style=flat-square" alt="profile views">
+  <img src="https://komarev.com/ghpvc/?username=notsomeonebutnoone&label=PROFILE%20VIEWS&color=a78bfa&labelColor=140c2a&style=for-the-badge" alt="profile views">
 </p>

@@ -1,0 +1,11 @@
+{
+  "name": "profile-cards",
+  "private": true,
+  "type": "module",
+  "scripts": { "static": "node static-cards.mjs" },
+  "devDependencies": {
+    "@fortawesome/free-brands-svg-icons": "^7.0.0",
+    "@fortawesome/free-solid-svg-icons": "^7.0.0",
+    "simple-icons": "^16.0.0"
+  }
+}

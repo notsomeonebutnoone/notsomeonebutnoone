@@ -21,6 +21,6 @@
 
 **building:** [tenteron](https://tenteron.com), an ai automation agency, plus [readimentary](https://readimentary.vercel.app) and [bonk-cli](https://github.com/notsomeonebutnoone/bonk-cli), a premiere pro extension
 
-**also shipped:** [signature kit](https://github.com/notsomeonebutnoone/signature-kit), a premiere pro panel with 204 moves and effects, word-by-word captions and sounds
+**also shipped:** [signature kit](https://tenteron.com/signature-kit), a premiere pro panel with 204 moves and effects, word-by-word captions and sounds
 
 **day job:** designing power and ev-charger test rigs at rector infrastructure, after an ece degree at pes university
